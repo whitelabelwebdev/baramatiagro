@@ -36,24 +36,31 @@ nav{margin-left:auto}.top{display:flex;align-items:center;gap:clamp(14px,1.75vw,
 .bg{display:none}
 
 /* hero */
-.hero{background:var(--or);overflow:hidden;display:flex;flex-direction:column;min-height:min(calc(100svh - 84px),1060px)}.hero .hd{width:100%}
-.hero .hd{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px 60px;padding-block:clamp(30px,3.6vw,60px) clamp(24px,2.6vw,44px)}
-.hero h1{font-size:clamp(46px,7.5vw,136px);line-height:.88;letter-spacing:-.036em;font-weight:800;color:var(--dk)}
-.film{position:relative;flex:1 0 340px;background:var(--dk);overflow:hidden}
+.hero{--s:50%;position:relative;background:var(--dk);height:calc(100svh - 84px);min-height:600px;max-height:1080px;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.film{position:absolute;inset:0 0 104px;overflow:hidden}
 .pr{position:absolute;inset:0;visibility:hidden}.pr.on,.pr.out{visibility:visible}.pr.on{z-index:2}
-.pr .h{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}.pr .h img{width:100%;height:100%;object-fit:cover}.pr .a{left:0}.pr .b{left:50%}
-.pr.on .a{animation:ia 1s var(--e) both}.pr.on .b{animation:ib 1s .35s var(--e) both}.pr.on .h img{animation:zm 7s linear both}
-@keyframes ia{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}@keyframes ib{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}@keyframes zm{from{transform:scale(1.12)}}
-.pr .t{position:absolute;bottom:0;background:var(--dk);color:#fff;font:700 clamp(23px,3vw,50px)/1 Baloo;letter-spacing:-.02em;padding:.5em .7em .32em;white-space:nowrap}
-.pr .a .t{right:0}.pr .b .t{left:0;background:var(--ye);color:var(--dk)}
-/* the link: two rings that close over the join */
-.link{position:absolute;z-index:5;left:50%;top:50%;width:clamp(116px,12.5vw,210px);translate:-50% -50%;pointer-events:none}
-.link circle{fill:none;stroke-width:13;stroke-linecap:round}.link.go .l{animation:rl 1.1s .5s var(--e) both}.link.go .r{animation:rr 1.1s .5s var(--e) both}
-@keyframes rl{from{transform:translateX(-58px);opacity:0}}@keyframes rr{from{transform:translateX(58px);opacity:0}}
-.pick{display:flex;align-items:stretch;background:var(--dk);color:#fff}.pick .w{display:flex;width:100%}
-.pick button{flex:1;min-height:66px;font:600 18px/1.15 Baloo;color:#b9d0c3;position:relative;padding:6px 16px 0 0;transition:color .2s}.pick button:hover,.pick button.on{color:#fff}
-.pick .p:before{content:"";position:absolute;left:0;right:16px;top:0;height:5px;background:rgba(255,255,255,.2)}.pick .p:after{content:"";position:absolute;left:0;right:16px;top:0;height:5px;background:var(--ye);transform:scaleX(0);transform-origin:0}.pick .p.on:after{transform:none;animation:fill 6.5s linear}@keyframes fill{from{transform:scaleX(0)}}
-.stop .pick .p.on:after{animation:none}.pick .ps{flex:0 0 auto;padding:6px 0 0 10px;color:#fff}
+.pr .h{position:absolute;inset:0;overflow:hidden}.pr .h img{position:absolute;top:0;width:66%;height:100%;object-fit:cover}
+.pr .a{clip-path:inset(0 calc(100% - var(--s)) 0 0)}.pr .a img{left:0}.pr .b{clip-path:inset(0 0 0 var(--s))}.pr .b img{right:0}
+.pr.on .a{animation:ia 1.25s var(--e) backwards}.pr.on .b{animation:ib 1.25s var(--e) backwards}.pr.on img{animation:zm 9s linear both}
+@keyframes ia{from{clip-path:inset(0 100% 0 0)}}@keyframes ib{from{clip-path:inset(0 0 0 100%)}}@keyframes zm{from{transform:scale(1.14)}}
+.film:after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(7,43,28,.9),rgba(7,43,28,.62) 34%,rgba(7,43,28,0) 72%);pointer-events:none}
+.pr .t{position:absolute;bottom:0;z-index:4;font:800 clamp(30px,4.5vw,84px)/1 Baloo;letter-spacing:-.03em;padding:.34em .42em .16em;white-space:nowrap}
+.pr .ta{right:calc(100% - var(--s));background:var(--dk);color:#fff}.pr .tb{left:var(--s);background:var(--ye);color:var(--dk)}
+.pr.on .ta{animation:ta .7s .75s var(--e) backwards}.pr.on .tb{animation:tb .7s .9s var(--e) backwards}@keyframes ta{from{clip-path:inset(0 0 0 100%)}}@keyframes tb{from{clip-path:inset(0 100% 0 0)}}
+.pr .t{clip-path:inset(0)}.pr.out .t{opacity:0}
+.join{position:absolute;z-index:5;left:var(--s);top:0;bottom:0;width:4px;margin-left:-2px;background:linear-gradient(180deg,transparent 40%,#fff 58%)}
+.link{position:absolute;left:50%;top:60%;width:clamp(120px,12.5vw,214px);translate:-50% -50%;overflow:visible}
+.link circle,.link path{fill:none;stroke-width:14;stroke-linecap:round}.link.go .l{animation:rl 1.2s .2s var(--e) both}.link.go .r{animation:rr 1.2s .2s var(--e) both}
+@keyframes rl{from{transform:translateX(-90px) rotate(-120deg)}72%{transform:translateX(7px)}}@keyframes rr{from{transform:translateX(90px) rotate(120deg)}72%{transform:translateX(-7px)}}.link .l{transform-origin:70px 60px}.link .r{transform-origin:130px 60px}
+.hero .hd{position:relative;z-index:6;width:100%;align-self:start;display:grid;grid-template-columns:1fr auto;align-items:end;gap:26px 60px;padding-top:clamp(30px,4.4vw,76px);pointer-events:none}.hero .hd a{pointer-events:auto}
+.hero h1{color:#fff;font-size:clamp(46px,8.7vw,164px);line-height:.86;letter-spacing:-.042em;font-weight:800}
+.hero h1 span{display:block;overflow:hidden;padding:.06em .06em .17em 0;margin-bottom:-.2em}.hero h1 i{display:block;font-style:normal;animation:h1 1s var(--e) both}.hero h1 span+span i{animation-delay:.13s}@keyframes h1{from{transform:translateY(112%)}}
+.hero .btn{background:var(--or);color:var(--dk);margin-bottom:.7vw}.hero .btn:hover{background:#fff}
+.pick{position:relative;z-index:6;height:104px;background:var(--or)}.pick .w{display:flex;height:100%;align-items:stretch}
+.pick button{color:var(--dk);font:700 clamp(17px,1.4vw,23px)/1.1 Baloo;position:relative}
+.pick .p{flex:1;display:flex;align-items:center;gap:14px;padding:8px 18px 0 0}.pick .p em{display:flex;flex:none;margin-top:-6px}.pick .p img{width:46px;height:46px;object-fit:cover;border-radius:50%;border:3px solid var(--or);transition:margin .4s var(--e)}.pick .p img+img{margin-left:-6px}.pick .p:hover img+img,.pick .p.on img+img{margin-left:-17px}
+.pick .p:before,.pick .p:after{content:"";position:absolute;left:0;right:18px;top:0;height:6px;background:rgba(7,43,28,.22)}.pick .p:after{background:var(--dk);transform:scaleX(0);transform-origin:0}.pick .p.on:after{transform:none;animation:fill 7s linear}@keyframes fill{from{transform:scaleX(0)}}
+.stop .pick .p.on:after{animation:none}.pick .ps{flex:none;width:64px;display:grid;place-items:center;margin-right:-20px}.ps svg{width:24px}.ps .y,.stop .ps .z{display:none}.stop .ps .y{display:block}
 
 /* glance */
 .gl{background:var(--gr);color:#fff}.gl .w{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,110px);align-items:center}
@@ -110,9 +117,13 @@ nav{position:fixed;inset:72px 0 0;background:#fff;overflow-y:auto;padding:10px v
 .top .mega{position:static;display:none;visibility:visible;clip-path:none;margin-inline:calc(var(--pad)*-1)}.top .mega.on{display:block}.mega .w{grid-template-columns:1fr;padding-block:22px 28px;gap:16px}.top .mega .w>p{display:none}.mg{grid-template-columns:1fr 1fr}
 .gl .w,.inv .w{grid-template-columns:1fr}.gs{grid-template-columns:1fr 1fr}.g .i{aspect-ratio:4/3}.nw .s a{grid-template-columns:1fr;gap:12px}.map,.off{grid-template-columns:1fr 1fr}
 }
+@media(max-width:1020px) and (min-width:761px){.pick .p em{display:none}}
 @media(max-width:760px){
-.hero .hd{grid-template-columns:1fr}.film{flex-basis:360px}.hero .btn{justify-self:start}.pr .h{width:100%;height:50%}.pr .a{bottom:auto}.pr .b{left:0;top:50%}.pr .a .t{right:auto;left:0}
-.link{rotate:90deg;left:74%}.pick .w{flex-wrap:wrap;padding-bottom:10px}.pick .p{flex:1 0 50%;min-height:54px;font-size:17px}.pick .ps{flex:1;min-height:46px;padding-left:0}
+.hero{--s:52%;height:calc(100svh - 72px);min-height:640px}.film{inset:0 0 132px}.hero .hd{grid-template-columns:1fr;padding-top:26px;gap:18px}.hero h1{font-size:clamp(46px,14vw,88px)}.hero .btn{justify-self:start;min-height:50px}
+.pr .h img{width:100%}.pr .a{clip-path:inset(0 0 calc(100% - var(--s)) 0)}.pr .a img{height:52%}.pr .b{clip-path:inset(var(--s) 0 0 0)}.pr .b img{height:48%;top:auto;bottom:0}@keyframes ia{from{clip-path:inset(0 0 100% 0)}}@keyframes ib{from{clip-path:inset(100% 0 0 0)}}
+.pr .ta{right:auto;left:0;bottom:calc(100% - var(--s))}.pr .tb{left:0}.join{left:0;right:0;width:auto;margin:-2px 0 0;top:var(--s);bottom:auto;height:4px;background:#fff}.link{left:78%;top:50%;rotate:90deg}
+.film:after{background:linear-gradient(180deg,rgba(7,43,28,.88),rgba(7,43,28,.66) 34%,rgba(7,43,28,0) 47%)}
+.pick{height:132px}.pick .w{display:grid;grid-template-columns:1fr 1fr}.pick .p{padding:6px 10px 0 0;font-size:16px;gap:9px}.pick .p img{width:34px;height:34px;border-width:2px}.pick .p:before,.pick .p:after{right:10px;height:4px}.pick .ps{position:absolute;right:var(--pad);top:-64px;width:48px;height:48px;margin:0;background:var(--or)}
 .grp .in,.csr .w,.car .w,.nw{grid-template-columns:1fr}.csr .i{min-height:300px}.csr li{grid-template-columns:1fr}.nw .s a{grid-template-columns:5fr 6fr;gap:16px}.br .in{align-items:end}.inn{display:block;min-height:0}.inn>.ph{height:260px}
 .nums span{font-size:17px}.nums div{padding-right:12px}
 }
@@ -127,8 +138,8 @@ nav{position:fixed;inset:72px 0 0;background:#fff;overflow-y:auto;padding:10px v
 <div class="mega" id="m-s"><div class="w"><p>What are you looking for?</p><div class="sr"><input type="search" id="q" aria-label="Search pages" placeholder="Sugar, careers, dividend"><div id="res" aria-live="polite"></div></div></div></div></header>
 
 <main id="main">
-<section class="hero" id="hero"><div class="w hd"><h1>Linking farmers<br>and consumers</h1><a class="btn" href="#businesses">Our businesses</a></div>
-<div class="film" id="film"><svg class="link go" viewBox="0 0 200 120" aria-hidden="true"><circle class="l" cx="70" cy="60" r="42" stroke="#fff"/><circle class="r" cx="130" cy="60" r="42" stroke="#f26a2b"/><path class="l" d="M106.4 39A42 42 0 0 1 112 60" fill="none" stroke="#fff" stroke-width="13"/></svg></div>
+<section class="hero" id="hero"><div class="film" id="film"><div class="join"><svg class="link" viewBox="0 0 200 120" aria-hidden="true"><circle class="l" cx="70" cy="60" r="42" stroke="#fff"/><circle class="r" cx="130" cy="60" r="42" stroke="#f26a2b"/><path class="l" d="M106.4 39A42 42 0 0 1 112 60" stroke="#fff"/></svg></div></div>
+<div class="w hd"><h1><span><i>Linking farmers</i></span><span><i>and consumers</i></span></h1><a class="btn" href="#businesses">Our businesses</a></div>
 <div class="pick"><div class="w" id="pick"></div></div></section>
 
 <section class="gl sec" id="about"><div class="w"><div><h2>Baramati Agro at a glance</h2><p class="big">Founded in 1988 by Padmashree late Dr. Appasaheb Pawar to bring sustainable livelihood and prosperity to the rural masses.</p><a class="btn" href="https://www.baramatiagro.com/history">About our company</a></div>
@@ -182,11 +193,13 @@ $('#map').innerHTML=[['About us',AB],['Businesses',G.map(g=>g[1]).join(','),1],[
 /* hero film */
 const F=[['Sugarcane','Sugar','assets/green.webp','1650192388648-65800ec59fee','assets/sugar.webp','1613057217733-a5902c30dcea','Sugarcane growing in the field','Sugar crystals in close-up'],['Poultry','Food','assets/poultry.webp','','assets/rings.webp','','Broiler chickens in a poultry house','Chicken rings on a plate'],['Bagasse','Power','assets/harvest.webp','1794391805265-6d2e7e7e4828','assets/power.webp','1563068261-13ebbdf16aa3','Sugarcane being harvested','Transmission tower at dusk'],['By-products','Compost','assets/still.webp','1513828646384-e4d8ec30d2bb','assets/soil.webp','1642952273588-ed6fa28870ac','Steel process tanks','A hand holding rich compost']];
 const im=(s,h,a)=>`<img ${h?`data-hd="${h}" data-half="1"`:''} src="${s}" alt="${a}">`,fl=$('#film'),pk=$('#pick'),lk=$('.link');
-fl.insertAdjacentHTML('beforeend',F.map(f=>`<div class="pr"><div class="h a">${im(f[2],f[3],f[6])}<span class="t">${f[0]}</span></div><div class="h b">${im(f[4],f[5],f[7])}<span class="t">${f[1]}</span></div></div>`).join(''));
-pk.innerHTML=F.map(f=>`<button class="p">${f[0]} to ${f[1].toLowerCase()}</button>`).join('')+'<button class="ps">Pause</button>';
+fl.insertAdjacentHTML('beforeend',F.map(f=>`<div class="pr"><div class="h a">${im(f[2],f[3],f[6])}</div><div class="h b">${im(f[4],f[5],f[7])}</div><span class="t ta">${f[0]}</span><span class="t tb">${f[1]}</span></div>`).join(''));
+pk.innerHTML=F.map(f=>`<button class="p"><em><img src="${f[2]}" alt=""><img src="${f[4]}" alt=""></em>${f[0]} to ${f[1].toLowerCase()}</button>`).join('')+'<button class="ps"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="z" d="M4 2h4v16H4zM12 2h4v16h-4z"/><path class="y" d="M4 2l13 8-13 8z"/></svg></button>';
 const pr=$$('.pr',fl),pb=$$('.p',pk),ps=$('.ps',pk),H=$('#hero');let ci=-1,tm,run=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-const go=i=>{if(i==ci)return;pr.forEach((p,j)=>{p.classList.toggle('out',j==ci);p.classList.toggle('on',j==i)});pb.forEach((b,j)=>{b.classList.toggle('on',i==j);b.setAttribute('aria-pressed',i==j)});lk.classList.remove('go');lk.getBoundingClientRect();lk.classList.add('go');ci=i;clearTimeout(tm);if(run)tm=setTimeout(()=>go((ci+1)%F.length),6500)};
-const st=()=>{H.classList.toggle('stop',!run);ps.textContent=run?'Pause':'Play'};pb.forEach((b,i)=>b.onclick=()=>go(i));ps.onclick=()=>{run=!run;clearTimeout(tm);if(run)tm=setTimeout(()=>go((ci+1)%F.length),900);st()};st();go(0);
+const go=i=>{if(i==ci)return;pr.forEach((p,j)=>{p.classList.toggle('out',j==ci);p.classList.toggle('on',j==i)});pb.forEach((b,j)=>{b.classList.toggle('on',i==j);b.setAttribute('aria-pressed',i==j)});lk.classList.remove('go');lk.getBoundingClientRect();lk.classList.add('go');ci=i;clearTimeout(tm);if(run)tm=setTimeout(()=>go((ci+1)%F.length),7000)};
+const st=()=>{H.classList.toggle('stop',!run);ps.setAttribute('aria-label',run?'Pause animation':'Play animation')};pb.forEach((b,i)=>b.onclick=()=>go(i));ps.onclick=()=>{run=!run;clearTimeout(tm);if(run)tm=setTimeout(()=>go((ci+1)%F.length),900);st()};st();go(0);
+/* the join follows the pointer */
+if(run&&matchMedia('(hover:hover) and (min-width:761px)').matches){let t=50,c=50,id=0;const mv=()=>{c+=(t-c)*.075;H.style.setProperty('--s',c.toFixed(2)+'%');id=Math.abs(t-c)>.04?requestAnimationFrame(mv):0};H.addEventListener('pointermove',e=>{t=50+(e.clientX/innerWidth-.5)*26;id=id||requestAnimationFrame(mv)});H.addEventListener('pointerleave',()=>{t=50;id=id||requestAnimationFrame(mv)})}
 /* groups */
 $('#gs').innerHTML=G.map(g=>`<div class="g"><div class="i"><img ${g[3]?`data-hd="${g[3]}"`:''} src="${g[2]}" alt="${g[4]}"></div><div class="x"><h3>${g[0]}</h3><ul>${li(g[1])}</ul></div></div>`).join('');
 /* brands */
