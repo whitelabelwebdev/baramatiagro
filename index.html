@@ -38,7 +38,8 @@ header nav a:hover{background-size:100% 2px}
 .open .burger i:first-child{top:22px;transform:rotate(45deg)}.open .burger i:last-child{top:22px;transform:rotate(-45deg)}
 
 /* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#cd855f;color:#fff}
+.hero{position:relative;height:175vh;height:175svh;background:var(--deep);color:#fff}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#cd855f}
 .scene{--st:13svh;--w:max(104vw,calc((104svh - var(--st))*1.779));position:absolute;top:var(--st);left:50%;width:var(--w);aspect-ratio:1461/821;margin-left:calc(var(--w)/-2)}
 .layer{position:absolute;inset:0;will-change:transform}
 .photo{background:var(--hero) 0 0/100% 100%}
@@ -47,16 +48,41 @@ header nav a:hover{background-size:100% 2px}
 .fore{-webkit-mask:var(--ridge) 0 0/100% 100%;mask:var(--ridge) 0 0/100% 100%}
 .title{position:absolute;left:0;right:0;top:19.5%;height:0;text-align:center}
 .title h1{position:absolute;bottom:0;left:0;right:0;font-size:calc(min(100vw,var(--w))*.133);line-height:.74;font-stretch:80%;font-weight:800;white-space:nowrap;letter-spacing:-.03em}
-.title .c{display:inline-block;will-change:transform}
+.title .c{display:inline-block;will-change:transform;transform-origin:50% 88%}
 .mist{position:absolute;left:-30%;width:160%;height:26%;top:36%;background:radial-gradient(50% 50% at 30% 50%,rgba(255,226,200,.6),transparent),radial-gradient(40% 40% at 72% 55%,rgba(255,226,200,.5),transparent);animation:mist 26s ease-in-out infinite alternate}
 @keyframes mist{from{transform:translateX(-9%)}to{transform:translateX(11%)}}
 .birds{position:absolute;top:26%;left:62%;width:15%;overflow:visible;animation:fly 34s linear infinite}
 .birds path{fill:none;stroke:#35170b;stroke-width:2.2;stroke-linecap:round;animation:flap .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 .birds path:nth-child(2n){animation-delay:-.35s}.birds path:nth-child(3n){animation-delay:-.2s}
 @keyframes flap{to{transform:scaleY(.25)}}@keyframes fly{from{transform:translate(120%,60%)}to{transform:translate(-420%,-90%)}}
+.sun{--sx:57%;position:absolute;left:var(--sx);top:30.5%;width:0;height:0}
+.js .sun{animation:rise 3.6s .2s cubic-bezier(.16,.7,.25,1) backwards}
+@keyframes rise{from{transform:translateY(calc(var(--w)*.13))}}
+.sun i{position:absolute;border-radius:50%}
+.sun .disc{width:calc(var(--w)*.078);height:calc(var(--w)*.078);margin:calc(var(--w)*-.039);background:radial-gradient(#fffdf0 40%,#ffe9a8 68%,#ffc561);box-shadow:0 0 calc(var(--w)*.035) #ffd98a,0 0 calc(var(--w)*.1) rgba(255,196,104,.75)}
+.sun .halo{width:calc(var(--w)*.62);height:calc(var(--w)*.62);margin:calc(var(--w)*-.31);background:radial-gradient(rgba(255,214,130,.62),rgba(255,170,80,.22) 38%,transparent 68%);animation:breathe 6s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.14)}}
+.sun .rays{width:calc(var(--w)*1.3);height:calc(var(--w)*1.3);margin:calc(var(--w)*-.65);background:repeating-conic-gradient(rgba(255,228,170,.34) 0 3deg,transparent 7deg 13deg,rgba(255,228,170,.18) 16deg 18deg,transparent 22deg 30deg);-webkit-mask:radial-gradient(#000 6%,transparent 62%);mask:radial-gradient(#000 6%,transparent 62%);animation:spin 150s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dawn{position:absolute;inset:0;background:linear-gradient(#04202e,#0a2f33 55%,#03150f);mix-blend-mode:multiply;opacity:0;pointer-events:none}
+.js .dawn{animation:dawn 3.4s .1s cubic-bezier(.45,.05,.4,1) both}@keyframes dawn{from{opacity:.95}to{opacity:0}}
+.glow{position:absolute;left:0;top:0;width:70vmax;height:70vmax;margin:-35vmax;border-radius:50%;background:radial-gradient(rgba(255,206,130,.5),transparent 62%);mix-blend-mode:soft-light;pointer-events:none;opacity:0;transition:opacity .6s}
+.motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cane{position:absolute;bottom:-3vh;height:62vh;width:auto;overflow:visible;pointer-events:none;will-change:transform;filter:blur(1.2px)}
+.cane.l{left:-3vw;transform-origin:0 100%}.cane.r{right:-3vw;transform-origin:100% 100%}
+.cane path{transform-box:fill-box;animation:sway var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(3deg)}}
 .shade{position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(4,28,17,.5) 45%,rgba(4,28,17,.84))}
 .hero .low{position:absolute;inset:auto 0 0;padding-bottom:clamp(24px,5svh,56px);display:flex;gap:28px 60px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
-.low p{font-size:clamp(21px,2.1vw,36px);line-height:1.2;font-weight:500;max-width:25em;text-wrap:balance}
+.hero .low{z-index:3}
+.lines{display:grid;align-items:end}.lines p{grid-area:1/1;font-size:clamp(21px,2.1vw,36px);line-height:1.2;font-weight:500;max-width:25em;text-wrap:balance;visibility:hidden;transition:visibility 0s .5s}
+.lines p.on{visibility:visible;transition-delay:0s}
+.lines .w{display:inline-block;overflow:hidden;vertical-align:top}.lines .w b{display:inline-block;font-weight:inherit;transform:translateY(-105%);transition:transform .5s cubic-bezier(.6,0,.8,.3)}
+.lines p.on .w b{transform:none;transition:transform .8s var(--ease);transition-delay:calc(.45s + var(--i)*35ms)}.lines p.pre .w b{transform:translateY(105%);transition:none}
+.pips{display:flex;gap:8px;margin-top:10px}.pips button{width:54px;height:32px;position:relative}.pips button:before,.pips button:after{content:"";position:absolute;left:0;top:15px;height:3px;width:100%;border-radius:3px;background:rgba(255,255,255,.35)}
+.pips button:after{background:var(--orange);transform:scaleX(0);transform-origin:0 0}.pips button.on:after{animation:fill 5.5s linear forwards}@keyframes fill{to{transform:none}}
+.low:hover .pips button.on:after,.low:focus-within .pips button.on:after{animation-play-state:paused}
+.js .low{animation:lowin 1.2s 1.5s var(--ease) backwards}@keyframes lowin{from{opacity:0;transform:translateY(40px)}}
 .low .btn{--fill:#fff}.acts{display:flex;gap:12px;flex-wrap:wrap}
 
 /* story */
@@ -162,7 +188,7 @@ footer{position:relative;color:#fff;background:var(--deep)}
 .site{border-top:1px solid rgba(255,255,255,.18);padding-block:52px;display:grid;grid-template-columns:auto 2fr 5fr 2fr 2fr;gap:40px clamp(28px,4vw,70px)}
 .site .chip{background:#fff;padding:14px 16px;border-radius:12px;align-self:start}.site .chip img{width:180px;max-width:none}
 .site h3{font-size:1.1em;margin-bottom:10px;color:#a9e0bd}.site li a{display:inline-block;text-decoration:none;padding:5px 0}.site li a:hover{color:#ffb48f}.site .cols{columns:3;column-gap:30px}
-.fine{border-top:1px solid rgba(255,255,255,.18);padding-block:24px 34px;font-size:15px;color:#c4d8cc;display:grid;gap:12px}.fine p{max-width:85em}.fine summary{cursor:pointer;padding:8px 0}
+.fine{border-top:1px solid rgba(255,255,255,.18);padding-block:24px 34px;font-size:15px;color:#c4d8cc;display:grid;gap:12px}.fine p{max-width:85em}
 
 /* reveal */
 .js .rise{opacity:0;transform:translateY(54px);transition:opacity .8s,transform 1s var(--ease)}.js .rise.in{opacity:1;transform:none}
@@ -178,7 +204,7 @@ header nav a{font-size:36px;font-weight:700;color:var(--green);font-stretch:85%;
 @media(max-width:760px){
 .scene{--st:31svh}.title{top:16%}.scene{margin-left:calc(var(--w)*-.36)}
 .title{left:calc(36% - 50vw);right:auto;width:100vw}.title h1{font-size:23.5vw;white-space:normal;line-height:.8}.title .w3{display:inline-block}
-.birds{left:34%;width:12%}
+.birds{left:34%;width:12%}.sun{--sx:47%;top:31.5%}.cane{height:44vh}.cane.l{left:-24vw}.cane.r{right:-24vw}.pips button{width:44px}
 .story{grid-template-columns:1fr}
 .step{width:auto;right:74px;bottom:34px}.step p{margin-top:14px;font-size:17px}.step ul{margin-top:16px}
 .step h2,.step h3{font-size:16vw}
@@ -209,18 +235,20 @@ header nav a{font-size:36px;font-weight:700;color:var(--green);font-stretch:85%;
 </header>
 
 <main id="main">
-<section class="hero" id="top">
+<section class="hero" id="top"><div class="stage">
  <div class="scene">
   <div class="layer photo sky" data-d="6"></div>
+  <div class="layer" data-d="9"><div class="sun"><i class="rays"></i><i class="halo"></i><i class="disc"></i></div></div>
   <svg class="birds" viewBox="0 0 220 90" aria-hidden="true"><path d="M10 40q10-14 18 0q8-14 18 0"/><path d="M62 18q8-12 15 0q7-12 15 0"/><path d="M84 56q9-13 17 0q8-13 17 0"/><path d="M134 30q7-11 13 0q6-11 13 0"/><path d="M172 60q7-10 12 0q6-10 12 0"/></svg>
   <div class="title layer" data-d="14"><h1 aria-label="Linking the Basics"><span aria-hidden="true">Linking the Basics</span></h1></div>
   <div class="layer photo fore" data-d="26"></div>
   <div class="mist"></div>
  </div>
- <div class="shade"></div>
- <div class="low wrap"><p>Empowering the masses, and working with our stakeholders towards creating a better society.</p>
+ <div class="shade"></div><div class="dawn"></div><div class="glow"></div><canvas class="motes" aria-hidden="true"></canvas>
+ <svg class="cane l" viewBox="0 0 520 600" aria-hidden="true"></svg><svg class="cane r" viewBox="0 0 520 600" aria-hidden="true"></svg>
+ <div class="low wrap"><div><div class="lines"><p class="on">Empowering the masses, and working with our stakeholders towards creating a better society.</p><p>One of the leading sugar producers in India.</p><p>We build strong relationships with our valued business partners.</p><p>Processed foods that are easy to make, great on taste and fun for all.</p></div><div class="pips"></div></div>
  <div class="acts"><a class="btn" href="#businesses">See our businesses</a><a class="btn line" href="#contact">Contact us</a></div></div>
-</section>
+</div></section>
 
 <section class="story wrap" id="about">
  <p class="lit">The foundation of Baramati Agro was laid in the year 1988 by Padmashree late Dr. Appasaheb Pawar, a visionary who worked throughout his life to bring sustainable livelihood and prosperity to the rural masses.</p>
@@ -301,10 +329,10 @@ header nav a{font-size:36px;font-weight:700;color:var(--green);font-stretch:85%;
   <div><h3>Brands</h3><ul data-l=":Delicious|delicious,Freshious:freshious,Baramati Agro Sugar:baramati-agro-sugar,Fresh Chicken:fresh-chicken,Chicken Vicken:chicken-vicken,Food 365:food-365"></ul></div>
   <div><h3>More</h3><ul data-l="CSR Policy:csr,Careers:career,News & Media:news-media,Own a Franchise:own_a_franchise"></ul></div></div>
  <div class="fine"><p>Baramati Agro Limited (Aviation Division) is committed to transparency and integrity in Chardham Helicopter Services. Report any corruption, overcharging, or malpractice by calling the Government of India toll-free helpline: <a href="tel:1064">1064</a></p>
- <p>Copyright 2026. Baramati Agro. All rights reserved.</p>
- <details><summary>Photo credits</summary>Unsplash: Remi Clinton, proudlyswazi, Олег Мороз, Crystal Kwok, Ernest Brillo, Alicia Christin Gerald, Gautam N, Venti Views, SHUXIN WU, Abhijeet Gaikwad.</details></div></div>
+ <p>Copyright 2026. Baramati Agro. All rights reserved.</p></div></div>
 </footer>
 <script>
+let mx=0,my=0,fx=0,fy=0;
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],R=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,B='https://www.baramatiagro.com/',clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
@@ -331,6 +359,24 @@ addEventListener('keydown',e=>{if(e.key=='Escape'){R.classList.remove('open');bg
 const h1=$('h1 span');h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="w3">${[...w].map(c=>`<span class="c">${c}</span>`).join('')}</span>`).join(' ');
 if(!calm)$$('.c').forEach((c,i)=>c.animate([{transform:'translateY(115%)',fontStretch:'75%'},{transform:'translateY(-7%)',fontStretch:'92%',offset:.7},{transform:'none',fontStretch:'80%'}],{duration:1500,delay:150+i*55,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'}));
 
+/* hero: rotating lines */
+const lines=$$('.lines p'),pips=$('.pips');lines.forEach((p,i)=>{p.innerHTML=p.textContent.split(' ').map((w,j)=>`<span class="w"><b style="--i:${j}">${w}</b></span>`).join(' ');const b=el('button',i?'':'on');b.setAttribute('aria-label','Show message '+(i+1));b.onclick=()=>say2(i);pips.append(b)});
+const dots=$$('button',pips);let li=0;
+function say2(i){if(i==li)return;lines[li].classList.remove('on');dots[li].classList.remove('on');li=i;const p=lines[i];p.classList.add('pre');p.offsetWidth;p.classList.remove('pre');p.classList.add('on');dots[i].classList.add('on')}
+if(!calm)pips.addEventListener('animationend',()=>say2((li+1)%lines.length));
+
+/* hero: sugarcane leaves in the foreground */
+$$('.cane').forEach((g,s)=>{let h='',seed=s?7:3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=0;i<7;i++)rnd();
+ for(let i=0;i<17;i++){const x=(s?520-rnd()*300:rnd()*300),dir=(s?-1:1)*(rnd()<.72?1:-1),len=260+rnd()*330,reach=dir*(70+rnd()*230),w=9+rnd()*12,tx=x+reach,ty=600-len+Math.abs(reach)*.5,cx=x+reach*.12,cy=600-len*1.12;
+ h+=`<path style="--t:${(2.6+rnd()*2.6).toFixed(2)}s;--d:${(-rnd()*4).toFixed(2)}s;transform-origin:${reach>0?0:100}% 100%" fill="${['#03140c','#06251a','#0a3522','#0f4a2c'][Math.floor(rnd()*4)]}" d="M${x-w/2} 620Q${cx-w} ${cy} ${tx} ${ty}Q${cx+w} ${cy+w*2.4} ${x+w/2} 620Z"/>`}
+ g.innerHTML=h});
+
+/* hero: floating pollen */
+const cv=$('.motes'),cx=cv.getContext('2d');let mw,mh,motes=[];
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);mw=cv.clientWidth;mh=cv.clientHeight;cv.width=mw*d;cv.height=mh*d;cx.setTransform(d,0,0,d,0,0);motes=Array.from({length:mw<761?34:80},()=>({x:Math.random()*mw,y:mh*(.25+Math.random()*.8),r:.7+Math.random()**3*4.2,s:.12+Math.random()*.4,p:Math.random()*6.3}))};fit();addEventListener('resize',fit);
+const drift=t=>{cx.clearRect(0,0,mw,mh);for(const m of motes){m.y-=m.s;m.x+=Math.sin(t/1700+m.p)*.35+m.s*.45;const dx=m.x-mx,dy=m.y-my,q=dx*dx+dy*dy;if(mx&&q<19600){const f=(1-Math.sqrt(q)/140)*1.6;m.x+=dx/140*f*2;m.y+=dy/140*f*2}if(m.y<mh*.2||m.x>mw+20){m.y=mh+10;m.x=Math.random()*mw}
+ const a=(.35+.35*Math.sin(t/650+m.p*3))*clamp((m.y-mh*.2)/(mh*.2));cx.beginPath();cx.arc(m.x,m.y,m.r,0,6.3);cx.fillStyle=`rgba(255,${214-m.r*6|0},${150-m.r*8|0},${a})`;cx.fill()}};
+
 /* word lighting */
 const lit=$('.lit');lit.innerHTML=lit.textContent.split(' ').map(w=>`<span${w=='1988'?' class="y"':''}>${w}</span>`).join(' ');const words=$$('span',lit);
 
@@ -347,7 +393,7 @@ panels.forEach(p=>{p.addEventListener('click',()=>pick(p));p.addEventListener('f
 /* index with cursor photo */
 const nm=$('#names'),fl=$('.float');document.body.append(fl);const src=[...shots.map(s=>$('img',s)),...panels.map(p=>$(':scope>img',p)),$('.ship'),$('.quest img'),$$('.ad img')[0]];
 src.forEach(s=>{const i=new Image();i.src=s.src;i.alt='';fl.append(i)});
-let mx=0,my=0,fx=0,fy=0;
+
 biz.forEach(b=>{const x=el('a','',b[0]);x.href=B+b[1];nm.append(x);if(matchMedia('(hover:hover)').matches){x.onmouseenter=()=>{fl.classList.add('on');[...fl.children].forEach((c,i)=>c.classList.toggle('on',i==b[2]))};x.onmouseleave=()=>fl.classList.remove('on')}});
 addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
 
@@ -365,6 +411,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.uno
 $$('.rise').forEach(r=>{const s=[...r.parentElement.children].filter(c=>c.matches('.rise')).indexOf(r);r.style.transitionDelay=Math.max(0,s)*80+'ms';io.observe(r)});$$('.shelf li').forEach((l,i)=>l.style.transitionDelay=i*60+'ms');
 
 /* frame loop */
+const canes=$$('.cane'),low=$('.low'),glow=$('.glow'),chars=$$('.c'),hov=matchMedia('(hover:hover)').matches;let gx=innerWidth/2,gy=innerHeight/2,boxes=[],sH=0;
+const measure=()=>{sH=$('.scene').offsetHeight;const h=$('h1').getBoundingClientRect(),o=scrollY;boxes=chars.map(c=>[h.left+c.offsetLeft+c.offsetWidth/2,h.top+(scrollY<9?0:0)+c.offsetTop+c.offsetHeight/2])};measure();document.fonts.ready.then(measure);addEventListener('resize',measure);
 const layers=$$('.scene .layer'),pars=$$('.par'),ship=$('.ship'),csr=$('.csr'),frame=$('.frame'),say=$('.say'),trade=$('.trade'),jr=$('.journey'),bar=$('.bar');
 let last=scrollY,cur=-1,jp=0,px=0,py=0;
 const prog=e=>{const r=e.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))},thru=e=>{const r=e.getBoundingClientRect();return(innerHeight-r.top)/(innerHeight+r.height)};
@@ -372,8 +420,13 @@ function tick(){
  const y=scrollY,H=innerHeight,W=innerWidth;
  if(Math.abs(y-last)>6){hdr.classList.toggle('up',y>last&&y>H*.6&&!R.classList.contains('open'));last=y}
  bar.style.transform=`scaleX(${y/(R.scrollHeight-H)})`;
- if(y<H&&!calm){px+=((mx/W-.5||0)-px)*.06;py+=((my/H-.5||0)-py)*.06;const m=mx?1:0;
-  layers.forEach(l=>{const k=+l.dataset.d,t=l.classList.contains('title');l.style.transform=`translate3d(${-px*k*m}px,${-py*k*.35*m+y*(t?.42:k<10?.3:.06)}px,0)`})}
+ if(y<H*1.8&&!calm){px+=((mx/W-.5||0)-px)*.06;py+=((my/H-.5||0)-py)*.06;const m=mx&&hov?1:0,q=clamp(y/(H*.75)),ez=q*q*(3-2*q);
+  layers.forEach(l=>{const k=+l.dataset.d,t=l.classList.contains('title');l.style.transform=`translate3d(${-px*k*m}px,${-py*k*.35*m+(t?ez*sH*.3:0)}px,0) scale(${1+(t?0:ez*(k>20?.42:.1))})`});
+  canes[0].style.transform=`translate3d(${px*-46*m-ez*W*.22}px,${ez*40}px,0) scale(${1+ez*.7})`;canes[1].style.transform=`translate3d(${px*-46*m+ez*W*.22}px,${ez*40}px,0) scale(${1+ez*.7})`;
+  low.style.opacity=ez>0?1-clamp(ez*1.6):'';low.style.visibility=ez>.62?'hidden':'';
+  if(hov){gx+=(mx-gx)*.09;gy+=(my-gy)*.09;glow.style.transform=`translate(${gx}px,${gy}px)`;glow.style.opacity=mx?1:0;
+   if(performance.now()>3200)chars.forEach((c,n)=>{const b=boxes[n],d=Math.hypot(mx-b[0],(my-b[1])*1.1),v=mx?Math.max(0,1-d/250):0;c._v=(c._v||0)+(v*v*(3-2*v)-(c._v||0))*.14;c.style.transform=c._v>.002?`scaleY(${1+c._v*.24})`:''})}
+  drift(performance.now())}
  const lr=lit.getBoundingClientRect(),lp=clamp((H*.86-lr.top)/(lr.height+H*.28)),n=calm?words.length:Math.round(lp*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));
  const p=prog(chain)*4,k=Math.round(p);
  shots.forEach((s,i)=>{const t=clamp((p-(i-1)-.22)/.56);s.style.clipPath=i?`inset(${(1-t)*100}% 0 0 0)`:'none';if(!calm)s.firstChild.style.transform=`scale(${1+.14*(1-clamp((p-i+1)/2))})`});
@@ -386,5 +439,6 @@ function tick(){
  fx+=(mx-fx)*.14;fy+=(my-fy)*.14;fl.style.transform=`translate(${Math.min(fx+26,W-320)}px,${clamp(fy-230,10,H-220)}px) rotate(${clamp((mx-fx)*.03,-7,7)}deg)`;
  requestAnimationFrame(tick)}
 tick();
+if(hov&&!calm)$$('.hero .btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.22}px ${(e.clientY-r.top-r.height/2)*.3}px`});b.addEventListener('mouseleave',()=>b.style.translate='');b.style.transition='color .35s,translate .4s cubic-bezier(.2,.75,.2,1)'});
 </script>
 </body></html>
