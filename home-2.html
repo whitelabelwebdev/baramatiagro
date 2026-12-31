@@ -27,14 +27,20 @@ nav .btn{padding:0 20px;min-height:44px}
 .burger{display:none;margin-left:auto;width:48px;height:48px;position:relative}.burger i{position:absolute;left:12px;width:24px;height:2px;background:var(--green);transition:.3s}.burger i:first-child{top:19px}.burger i:last-child{top:27px}
 .open .burger i:first-child{top:23px;transform:rotate(45deg)}.open .burger i:last-child{top:23px;transform:rotate(-45deg)}
 
-.hero{padding:0;position:relative}
-.hero .pic{height:min(calc(100svh - 79px),900px);min-height:560px;overflow:hidden}
-.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.js .hero .pic img{animation:settle 2.6s var(--ease) both}@keyframes settle{from{transform:scale(1.1)}}
-.hero .card{position:absolute;left:0;bottom:0;background:#fff;padding:clamp(34px,3.6vw,64px) clamp(28px,4vw,72px) 28px max(var(--pad),calc((100vw - 1680px)/2 + var(--pad)));width:min(820px,62vw)}
-.js .hero .card{animation:card 1.1s .25s var(--ease) both}@keyframes card{from{transform:translateY(100%)}}
-.hero h1{font-size:clamp(38px,4.3vw,72px)}.hero .lead{margin:20px 0 28px}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.hero{padding:0;position:relative;background:var(--deep);color:#fff;height:calc(100svh - 79px);min-height:620px;max-height:1000px;overflow:hidden;display:grid;grid-template-rows:1fr auto}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;z-index:0}.scene.on{opacity:1}
+.scene img{width:100%;height:100%;object-fit:cover}.js .scene.on img,.js .scene.was img{animation:drift 9s linear both}@keyframes drift{from{transform:scale(1.09)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(80deg,rgba(6,34,23,.86),rgba(6,34,23,.56) 38%,rgba(6,34,23,0) 72%),linear-gradient(0deg,rgba(6,34,23,.55),transparent 42%);z-index:1}
+.hero .copy{position:relative;z-index:2;align-self:center;width:100%;padding-block:40px}
+.hero h1{color:#fff;font-size:clamp(42px,5.9vw,104px);line-height:1.02;letter-spacing:-.036em;max-width:11.5em}.hero h1 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.hero h1 i{display:block;font-style:normal}
+.js .hero h1 i{animation:up 1.1s var(--ease) both}.js .hero h1 span:nth-child(2) i{animation-delay:.12s}.js .hero h1 span:nth-child(3) i{animation-delay:.24s}@keyframes up{from{transform:translateY(105%)}}
+.hero .lead{color:#dfeae4;margin:26px 0 34px;font-size:clamp(18px,1.5vw,24px)}.hero .acts{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center}
+.hero .btn{background:var(--orange);color:var(--deep)}.hero .btn:hover{background:#fff}.hero .more{color:#fff}
+.tabs{position:relative;z-index:2;background:#fff;color:var(--ink);margin-left:max(var(--pad),calc((100vw - 1680px)/2 + var(--pad)));display:grid;grid-template-columns:repeat(4,1fr) auto}
+.tabs button{padding:24px 24px 22px;position:relative;border-right:1px solid var(--line);transition:background .3s}.tabs button:hover{background:var(--pale)}
+.tabs .sc:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--orange);transform:scaleX(0);transform-origin:0}.tabs .sc.on:before{transform:none;animation:run 7s linear}@keyframes run{from{transform:scaleX(0)}}.hold .tabs .sc:before{animation:none}
+.tabs b{display:block;color:var(--green);font-weight:600;font-size:clamp(18px,1.4vw,23px);letter-spacing:-.015em;line-height:1.2}.tabs small{display:block;font-size:15.5px;line-height:1.35;color:var(--mut);margin-top:5px}
+.tabs .hd{display:grid;place-items:center;width:82px;padding:0;border:0;color:var(--green)}.hd svg{width:20px}.hd .pl{display:none}.hold .hd .pl{display:block}.hold .hd .pa{display:none}
 
 .about .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,8vw,150px);align-items:start}
 .about .lead{margin:26px 0 22px}
@@ -86,12 +92,12 @@ footer h3{font-size:17px;color:#fff;margin-bottom:8px}footer li a{display:inline
 
 @media(max-width:1020px){
 .burger{display:block}nav{position:fixed;inset:79px 0 0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:20px var(--pad);visibility:hidden;opacity:0;transition:.3s}nav a:not(.btn){font-size:24px;font-weight:600;color:var(--green);width:100%;border-bottom:1px solid var(--line);padding:14px 0}nav .btn{margin-top:22px}.open nav{visibility:visible;opacity:1}
-.hero .card{width:min(760px,88vw)}
+.tabs{margin-left:0}.tabs button{padding:18px 14px 16px var(--pad)}.tabs .sc+.sc{padding-left:16px}
 .about .wrap,.vision .wrap,.brands .wrap,.contact .wrap{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.chip,.wide{grid-column:1/-1}
 .viewer{padding:0}.pane{position:static;width:100%;height:auto;display:none;margin-bottom:22px}.pane.on{display:block}.pane .im{aspect-ratio:3/2}
 }
 @media(max-width:700px){
-.hero .pic{height:50svh;min-height:340px}.hero .card{position:static;width:auto;padding:34px var(--pad) 0}.js .hero .card{animation:none}
+.hero{height:auto;min-height:calc(100svh - 79px);max-height:none}.hero:after{background:linear-gradient(0deg,rgba(6,34,23,.9),rgba(6,34,23,.6) 55%,rgba(6,34,23,.28))}.hero .copy{align-self:end}.tabs{grid-template-columns:1fr 1fr}.tabs .sc,.tabs .sc+.sc{padding:15px 12px 13px 20px;border-bottom:1px solid var(--line)}.tabs{position:static}.tabs .hd{position:absolute;right:20px;top:18px;width:48px;height:48px;background:#fff}
 .logos{grid-template-columns:1fr 1fr}.duo .wrap,.off{grid-template-columns:1fr}.event{grid-template-columns:1fr;align-items:start;min-height:230px}.pane .tx{grid-template-columns:1fr;padding:20px}
 .ledger th{padding:14px 12px 14px 0;line-height:1.35}
 }
@@ -101,8 +107,9 @@ footer h3{font-size:17px;color:#fff;margin-bottom:8px}footer li a{display:inline
 <header><div class="wrap"><a class="logo" href="#main" aria-label="Baramati Agro home"><img src="assets/logo.webp" alt="Baramati Agro, Linking the Basics"></a><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 <nav aria-label="Main"><a href="#about">About Us</a><a href="#businesses">Businesses</a><a href="#brands">Brands</a><a href="#csr">CSR</a><a href="https://www.baramatiagro.com/career">Careers</a><a href="https://vendors.baramatiagro.com/">Vendors</a><a class="btn" href="#contact">Contact Us</a></nav></div></header>
 <main id="main">
-<section class="hero"><div class="pic"><img data-hd="1587535919292-301def3230a0" src="assets/deccan.webp" alt="Green and gold farmland stretching to flat-topped hills"></div>
-<div class="card"><h1>An important link between farmers and consumers</h1><p class="lead">A prominent player in the agri-business sector, growing from strength to strength since 1988.</p><div class="acts"><a class="btn" href="#businesses">Our businesses</a><a class="more" href="#about">About the company</a></div></div></section>
+<section class="hero" id="hero"><div class="scene on"><img data-hd="1587535919292-301def3230a0" src="assets/deccan.webp" alt="Green and gold farmland stretching to flat-topped hills"></div><div class="scene"><img src="assets/cane.webp" alt="Freshly cut sugarcane beside a standing crop"></div><div class="scene"><img data-hd="1664769907112-6c5bb28bc5aa" src="assets/cows.webp" alt="Indian cattle in a farmyard"></div><div class="scene"><img data-hd="1585713181935-d5f622cc2415" src="assets/ship.webp" alt="Container ship seen from above"></div>
+<div class="copy wrap"><h1><span><i>An important link</i></span><span><i>between farmers</i></span><span><i>and consumers</i></span></h1><p class="lead">A prominent player in the agri-business sector, growing from strength to strength since 1988.</p><div class="acts"><a class="btn" href="#businesses">Our businesses</a><a class="more" href="#about">About the company</a></div></div>
+<div class="tabs"><button class="sc on" aria-pressed="true"><b>Farming</b><small>3,000 contract broiler farms</small></button><button class="sc" aria-pressed="false"><b>Sugar</b><small>20,000 MT of cane crushed per day</small></button><button class="sc" aria-pressed="false"><b>Animal feed</b><small>36,000 MT capacity per month</small></button><button class="sc" aria-pressed="false"><b>Trading</b><small>Recognised Star Export House</small></button><button class="hd" aria-label="Pause slideshow"><svg viewBox="0 0 20 20" fill="currentColor"><path class="pa" d="M4 2h4v16H4zM12 2h4v16h-4z"/><path class="pl" d="M4 2l13 8-13 8z"/></svg></button></div></section>
 
 <section class="about" id="about"><div class="wrap"><div class="rise"><h2>What began with poultry is now a diversified agri-business</h2><p class="lead">The foundation of Baramati Agro was laid in 1988 by Padmashree late Dr. Appasaheb Pawar, a visionary who worked throughout his life to bring sustainable livelihood and prosperity to the rural masses.</p><a class="more" href="https://www.baramatiagro.com/history">Read our history</a></div>
 <table class="ledger rise"><caption>The company at a glance</caption><tbody>
@@ -147,6 +154,10 @@ const V=[['Sugar','sugar','assets/sugar.webp','1613057217733-a5902c30dcea','Thre
 const vw=$('#viewer');vw.innerHTML=V.map((v,i)=>`<button aria-expanded="${!i}" aria-controls="p${i}"${i?'':' class="on"'}>${v[0]}</button><div class="pane${i?'':' on'}" id="p${i}"><div class="im"><img ${v[3]?`data-hd="${v[3]}"`:''} src="${v[2]}" alt="${v[7]}"></div><div class="tx"><p>${v[4]} <a class="more" href="${B+v[1]}">Learn more</a></p><div><b>${v[5]}</b><small>${v[6]}</small></div></div></div>`).join('');
 const bt=$$('button',vw),pn=$$('.pane',vw),show=i=>bt.forEach((b,j)=>{b.classList.toggle('on',i==j);b.setAttribute('aria-expanded',i==j);pn[j].classList.toggle('on',i==j)});
 const wide=matchMedia('(hover:hover) and (min-width:1021px)');bt.forEach((b,i)=>{b.onclick=()=>show(i);let t;b.onmouseenter=()=>{if(wide.matches)t=setTimeout(()=>show(i),110)};b.onmouseleave=()=>clearTimeout(t)});
+/* hero scenes */
+const he=$('#hero'),sn=$$('.scene',he),sb=$$('.sc',he),hb=$('.hd',he);let si=0,stm,play=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nxt=()=>{clearTimeout(stm);if(play)stm=setTimeout(()=>sc((si+1)%sn.length),7000)},sc=i=>{if(i!=si){sn.forEach((x,j)=>{x.classList.toggle('was',j==si);x.classList.toggle('on',j==i)});sb.forEach((b,j)=>{b.classList.toggle('on',i==j);b.setAttribute('aria-pressed',i==j)});si=i}nxt()},hs=()=>{he.classList.toggle('hold',!play);hb.setAttribute('aria-label',play?'Pause slideshow':'Play slideshow');nxt()};
+sb.forEach((b,i)=>b.onclick=()=>sc(i));hb.onclick=()=>{play=!play;hs()};hs();
 const J=[[1988,'Establishment on 14th January. Installation of layer farm.'],[1989,'Parent farm, hatchery and first poultry mash feed plant.'],[2005,'Commencement of cattle feed plant.'],[2006,'Semi automatic poultry processing plant.'],[2007,'First sugar unit of 1,500 TCD at Baramati.'],[2008,'Commencement of distillery unit.'],[2010,'Cogeneration plant. Sugar Unit 1 increased to 3,000 TCD.'],[2011,'Feed production begins at Kuppam and Yeola.'],[2012,'Branded chicken products launched. Second sugar unit acquired in Aurangabad.'],[2014,'Sugar Unit 1 increased to 5,000 TCD.'],[2015,'Ethanol capacity up to 160 KLPD. Breeder farm at 250,000 birds per year.'],[2016,'Milk in poly pouch launched. Feed mill at 25,000 MT per month.'],[2017,'Chicken Vicken retail chain and Food 365 launched. Fruits and vegetables begin.']];
 const ys=$('#years'),ev=$('#event');ys.innerHTML=J.map(j=>`<button>${j[0]}</button>`).join('');const yb=$$('button',ys);
 const yr=i=>{yb.forEach((b,j)=>{b.classList.toggle('on',i==j);b.setAttribute('aria-pressed',i==j)});$('b',ev).textContent=J[i][0];$('p',ev).textContent=J[i][1];ev.classList.remove('sw');ev.offsetWidth;ev.classList.add('sw')};yb.forEach((b,i)=>b.onclick=()=>yr(i));yr(0);
