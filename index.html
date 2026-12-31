@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baramati Agro | Linking the Basics</title>
+<meta name="description" content="Baramati Agro is a diversified agri-business from Maharashtra: sugar, distillery, power, animal feed, poultry, food processing and trading since 1988.">
+<style>
+@font-face{font-family:Anek;src:url(assets/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+:root{--hero:url(assets/hero.webp);--ridge:url(assets/ridge.webp);
+--green:#0d4a31;--deep:#07301f;--leaf:#34b566;--orange:#f26a2b;--rust:#b8430f;--ink:#13261d;--mut:#4c5f55;--line:#d5e0d9;--pale:#eef5f0;
+--pad:clamp(20px,4.4vw,72px);--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 clamp(17px,1.2vw,20px)/1.5 Anek,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}ul{list-style:none;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1,h2,h3{font-weight:700;line-height:.95;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(42px,6.6vw,116px);font-stretch:85%}
+.wrap{padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:4px 28px 0;font-weight:600;text-decoration:none;background:var(--orange);color:#1c0a02;border-radius:99px;position:relative;overflow:hidden;isolation:isolate;transition:color .35s}
+.btn:before{content:"";position:absolute;inset:0;background:var(--fill,#fff);border-radius:inherit;transform:translateY(102%);transition:transform .45s var(--ease);z-index:-1}
+.btn:hover:before{transform:none}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor;--fill:var(--orange)}.btn.line:hover{color:#1c0a02}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:99;background:#fff;padding:10px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;background:#fff;display:flex;align-items:center;gap:32px;padding:10px var(--pad);transition:transform .45s var(--ease)}
+header.up{transform:translateY(-100%)}header:focus-within{transform:none}
+header .logo img{height:clamp(42px,3.6vw,54px);width:auto}
+header nav{margin-left:auto;display:flex;gap:clamp(16px,2vw,34px);align-items:center}
+header nav a{text-decoration:none;font-weight:500;padding:12px 0 8px;background:linear-gradient(var(--orange),var(--orange)) 0 88%/0 2px no-repeat;transition:background-size .35s var(--ease)}
+header nav a:hover{background-size:100% 2px}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--orange),var(--leaf));transform:scaleX(0);transform-origin:0 0}
+.burger{display:none;margin-left:auto;width:48px;height:48px;position:relative}
+.burger i{position:absolute;left:11px;width:26px;height:3px;background:var(--green);transition:.3s}.burger i:first-child{top:18px}.burger i:last-child{top:27px}
+.open .burger i:first-child{top:22px;transform:rotate(45deg)}.open .burger i:last-child{top:22px;transform:rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#cd855f;color:#fff}
+.scene{--st:13svh;--w:max(104vw,calc((104svh - var(--st))*1.779));position:absolute;top:var(--st);left:50%;width:var(--w);aspect-ratio:1461/821;margin-left:calc(var(--w)/-2)}
+.layer{position:absolute;inset:0;will-change:transform}
+.photo{background:var(--hero) 0 0/100% 100%}
+.sky:before{content:"";position:absolute;left:0;right:0;bottom:99.8%;height:50vh;background:var(--hero) 0 0/100% 2200%;transform:scaleY(-1)}
+.sky:after{content:"";position:absolute;inset:-50vh 0 0;background:linear-gradient(90deg,rgba(212,74,10,.86),rgba(222,90,30,.62) 45%,rgba(190,70,20,.25) 80%)}
+.fore{-webkit-mask:var(--ridge) 0 0/100% 100%;mask:var(--ridge) 0 0/100% 100%}
+.title{position:absolute;left:0;right:0;top:19.5%;height:0;text-align:center}
+.title h1{position:absolute;bottom:0;left:0;right:0;font-size:calc(min(100vw,var(--w))*.133);line-height:.74;font-stretch:80%;font-weight:800;white-space:nowrap;letter-spacing:-.03em}
+.title .c{display:inline-block;will-change:transform}
+.mist{position:absolute;left:-30%;width:160%;height:26%;top:36%;background:radial-gradient(50% 50% at 30% 50%,rgba(255,226,200,.6),transparent),radial-gradient(40% 40% at 72% 55%,rgba(255,226,200,.5),transparent);animation:mist 26s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-9%)}to{transform:translateX(11%)}}
+.birds{position:absolute;top:26%;left:62%;width:15%;overflow:visible;animation:fly 34s linear infinite}
+.birds path{fill:none;stroke:#35170b;stroke-width:2.2;stroke-linecap:round;animation:flap .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.birds path:nth-child(2n){animation-delay:-.35s}.birds path:nth-child(3n){animation-delay:-.2s}
+@keyframes flap{to{transform:scaleY(.25)}}@keyframes fly{from{transform:translate(120%,60%)}to{transform:translate(-420%,-90%)}}
+.shade{position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(4,28,17,.5) 45%,rgba(4,28,17,.84))}
+.hero .low{position:absolute;inset:auto 0 0;padding-bottom:clamp(24px,5svh,56px);display:flex;gap:28px 60px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.low p{font-size:clamp(21px,2.1vw,36px);line-height:1.2;font-weight:500;max-width:25em;text-wrap:balance}
+.low .btn{--fill:#fff}.acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* story */
+.story{padding-block:clamp(96px,17vh,210px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp(48px,7vw,130px);align-items:end}
+.lit{font-size:clamp(31px,4.3vw,78px);line-height:1.06;font-weight:600;letter-spacing:-.018em;font-stretch:88%}
+.js .lit span{color:#c3d3ca;transition:color .4s}.js .lit span.on{color:var(--green)}.js .lit span.on.y{color:var(--rust)}.lit .y{color:var(--rust)}
+.story dl{display:grid;gap:32px}.story dt{font-weight:700;font-size:1.35em;color:var(--green)}.story dd{margin:4px 0 0;color:var(--mut)}
+
+/* chain */
+.chain{height:560vh;position:relative;background:var(--deep);color:#fff}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.shot{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.shot img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,24,15,.86),rgba(3,24,15,.5) 48%,rgba(3,24,15,.12) 78%),linear-gradient(transparent 55%,rgba(3,24,15,.6))}
+.step{position:absolute;left:var(--pad);bottom:clamp(36px,9svh,100px);width:min(56vw,860px);visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+.step.on{opacity:1;visibility:visible;transition-delay:.15s}
+.step h2,.step h3{font-size:clamp(54px,9.6vw,172px);font-stretch:80%;font-weight:800;line-height:.82}
+.step p{font-size:clamp(18px,1.5vw,25px);line-height:1.38;max-width:31em;margin-top:22px}
+.step ul{display:flex;flex-wrap:wrap;gap:14px clamp(28px,3.4vw,60px);margin-top:26px}
+.step li{line-height:1.2}.step li b{display:block;font-size:clamp(28px,2.9vw,52px);line-height:1;font-stretch:85%;color:#ffb48f}
+.step>*{transform:translateY(46px);transition:transform .8s var(--ease)}.step.on>*{transform:none}.step.on>:nth-child(2){transition-delay:.06s}.step.on>:nth-child(3){transition-delay:.12s}
+.link{position:absolute;right:calc(var(--pad) + 130px);top:50%;height:min(74svh,680px);transform:translateY(-50%);aspect-ratio:120/680}
+.link svg{width:100%;height:100%;overflow:visible}
+.link path{fill:none;stroke-width:11;stroke:rgba(255,255,255,.28);stroke-linecap:round}.link .go{stroke:var(--orange)}
+.link button{position:absolute;width:52px;height:52px;margin:-26px;border-radius:50%;display:grid;place-items:center}
+.link button i{width:26px;height:26px;border-radius:50%;background:#fff;transition:.45s var(--ease)}
+.link button.done i{background:var(--orange)}.link button.on i{width:42px;height:42px;background:#fff;box-shadow:inset 0 0 0 11px var(--orange)}
+.link button span{text-shadow:0 1px 8px rgba(3,24,15,.9);position:absolute;left:58px;white-space:nowrap;font-weight:600;opacity:.8;padding-top:3px}.link button.on span{opacity:1}
+
+/* panels */
+.farm{background:var(--green);color:#fff;padding-top:clamp(90px,15vh,170px)}
+.farm .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px 60px;flex-wrap:wrap;padding-bottom:clamp(36px,6vh,70px)}
+.farm .wrap p{max-width:27em}
+.panels{display:flex;height:min(88svh,860px);min-height:560px}
+.panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;transition:flex-grow .9s var(--ease);cursor:pointer}
+.panel.on{flex-grow:3.4;cursor:default}
+.panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--ease)}.panel.on>img{transform:none}
+.panel:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 22%,rgba(3,24,15,.92) 82%)}
+.panel .t{position:absolute;z-index:1;left:0;bottom:0;padding:clamp(20px,2.6vw,44px);width:100%}
+.panel h3{font-size:clamp(30px,3.3vw,62px);font-stretch:85%}
+.panel h3 button{font-weight:inherit;letter-spacing:inherit;line-height:inherit;text-align:left;padding:0;font-stretch:inherit}
+.more{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .8s var(--ease),opacity .4s,visibility .4s}.on .more{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:.12s}
+.more>div{overflow:hidden}.more p{max-width:34em;padding-top:14px}
+.more ul{display:flex;flex-wrap:wrap;gap:12px 40px;padding-top:18px}.more b{display:block;font-size:clamp(30px,3vw,54px);line-height:1;color:#ffb48f;font-stretch:85%}.more li{line-height:1.2}
+
+/* ship */
+.trade{position:relative;height:125vh;min-height:760px;overflow:hidden;color:#fff;background:#03443f}
+.trade>img{position:absolute;inset:-14% -8%;width:116%;height:128%;max-width:none;object-fit:cover;will-change:transform}
+.trade:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(2,38,36,.92),rgba(2,38,36,.62) 27%,transparent 46%,transparent 55%,rgba(2,30,40,.9) 88%)}
+.trade .a,.trade .b{position:absolute;z-index:1;left:var(--pad);right:var(--pad)}
+.trade .a{top:clamp(80px,13vh,140px)}.trade .b{bottom:clamp(44px,8vh,90px);display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:end}
+.trade h2{font-size:clamp(46px,8.6vw,160px);max-width:9.4em}.trade p{max-width:36em;font-size:clamp(18px,1.4vw,23px)}
+
+/* index */
+.index{padding-block:clamp(96px,16vh,190px);position:relative}
+.index .names{display:flex;flex-wrap:wrap;gap:0 .34em;font-size:clamp(35px,6vw,108px);font-weight:700;line-height:1.08;letter-spacing:-.025em;font-stretch:80%;margin-top:34px}
+.index .names a{text-decoration:none;color:var(--green);transition:color .3s,font-stretch .5s var(--ease),opacity .3s}
+.index .names:hover a{opacity:.22}.index .names a:hover,.index .names a:focus-visible{color:var(--rust);opacity:1}
+.index h2{font-size:clamp(26px,2.3vw,40px);font-stretch:100%;line-height:1.1}
+.float{position:fixed;left:0;top:0;width:300px;height:210px;pointer-events:none;z-index:20;overflow:hidden;opacity:0;clip-path:inset(50% 50% round 18px);transition:opacity .25s,clip-path .5s var(--ease)}
+.float.on{opacity:1;clip-path:inset(0 round 18px)}.float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.float img.on{opacity:1}
+
+/* brands */
+.brands{display:grid;grid-template-columns:auto auto minmax(0,1fr);background:var(--pale)}
+.ad{overflow:hidden;height:clamp(560px,47vw,800px);aspect-ratio:446/733;position:relative}.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transition:transform 1.2s var(--ease)}.ad:hover img{transform:scale(1.05)}
+.shelf{padding:clamp(40px,3.2vw,64px) var(--pad);align-self:center}
+.shelf ul{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:38px}.shelf li:last-child{grid-column:1/-1}
+.shelf a{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;background:#fff;height:clamp(112px,10vw,164px);padding:18px 22px;border-radius:14px;transition:transform .5s var(--ease),box-shadow .5s}
+.shelf a:hover{transform:translateY(-8px) rotate(-1.2deg);box-shadow:0 18px 40px rgba(13,74,49,.16)}
+.shelf img{max-height:100%;max-width:min(100%,170px);height:100%;object-fit:contain}
+
+/* journey */
+.journey{padding-block:clamp(96px,15vh,170px) clamp(70px,10vh,120px);overflow:hidden}
+.journey .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}.arrows button{width:58px;height:58px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--green);color:var(--green);display:grid;place-items:center;transition:.3s}.arrows button:hover{background:var(--green);color:#fff}.arrows svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.track{overflow-x:auto;scrollbar-width:none;margin-top:34px;cursor:grab}.track::-webkit-scrollbar{display:none}.track.drag{cursor:grabbing;user-select:none}
+.road{position:relative;width:3460px;height:560px;margin-inline:var(--pad)}
+.road svg{position:absolute;inset:0;width:100%;height:100%}.road path{fill:none;stroke:#dfe9e3;stroke-width:20;stroke-linecap:round}.road .go{stroke:var(--orange)}
+.yr{position:absolute;width:250px;line-height:1.3;color:var(--mut)}
+.yr b{display:block;font-size:62px;line-height:1;font-stretch:80%;font-weight:800;color:var(--green);letter-spacing:-.02em}.yr:nth-child(odd) b{color:var(--rust)}
+.dot{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 10px var(--leaf)}.dot.o{box-shadow:inset 0 0 0 10px var(--orange)}
+
+/* research + csr */
+.quest{display:grid;grid-template-columns:1fr 1fr;background:var(--deep);color:#fff}
+.quest .im{overflow:hidden;min-height:92vh;position:relative}.quest .im img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
+.quest .tx{padding:clamp(56px,8vw,140px) var(--pad);align-self:center}.quest h2{font-size:clamp(40px,5.4vw,96px)}.quest p{margin:28px 0 34px;max-width:32em;font-size:1.08em}
+.csr{height:210vh;position:relative;background:#fff}
+.csr .pin{display:grid;place-items:center}
+.csr .frame{position:absolute;inset:0;will-change:clip-path;clip-path:inset(18% 26% round 28px)}
+.csr .frame img{width:100%;height:100%;object-fit:cover}
+.csr .frame:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(3,24,15,.25),rgba(3,24,15,.82))}
+.csr .say{position:absolute;inset:auto var(--pad) clamp(40px,9svh,100px);color:#fff}
+.csr h2{font-size:clamp(36px,6vw,108px);max-width:12em}.csr p{max-width:38em;margin:24px 0 30px;font-size:1.08em}
+
+/* footer */
+footer{position:relative;color:#fff;background:var(--deep)}
+.land{position:relative;height:92vh;min-height:560px;overflow:hidden}.land img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover}
+.land:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,30,30,.5),transparent 45%,var(--deep) 99%)}
+.land h2{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:16%;font-size:clamp(52px,10vw,190px);font-weight:800;font-stretch:80%}
+.offices{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:-90px;position:relative;z-index:2;padding-bottom:70px}
+.offices h3{font-size:1.5em;margin-bottom:12px;font-stretch:90%}.offices address{font-style:normal;max-width:21em;margin-bottom:12px}
+.offices a{display:block;font-weight:600;text-decoration:none;padding:6px 0;color:#ffb48f}.offices a:hover{color:#fff}
+.site{border-top:1px solid rgba(255,255,255,.18);padding-block:52px;display:grid;grid-template-columns:auto 2fr 5fr 2fr 2fr;gap:40px clamp(28px,4vw,70px)}
+.site .chip{background:#fff;padding:14px 16px;border-radius:12px;align-self:start}.site .chip img{width:180px;max-width:none}
+.site h3{font-size:1.1em;margin-bottom:10px;color:#a9e0bd}.site li a{display:inline-block;text-decoration:none;padding:5px 0}.site li a:hover{color:#ffb48f}.site .cols{columns:3;column-gap:30px}
+.fine{border-top:1px solid rgba(255,255,255,.18);padding-block:24px 34px;font-size:15px;color:#c4d8cc;display:grid;gap:12px}.fine p{max-width:85em}.fine summary{cursor:pointer;padding:8px 0}
+
+/* reveal */
+.js .rise{opacity:0;transform:translateY(54px);transition:opacity .8s,transform 1s var(--ease)}.js .rise.in{opacity:1;transform:none}
+
+@media(max-width:1080px){
+.burger{display:block}
+header nav{position:fixed;inset:0;top:0;height:100svh;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:96px var(--pad) 30px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .55s var(--ease),visibility .55s;z-index:-1}
+header nav a{font-size:36px;font-weight:700;color:var(--green);font-stretch:85%;padding:9px 0}
+.open nav{clip-path:inset(0);visibility:visible}.open header{transform:none}
+.brands{grid-template-columns:1fr 1fr}.shelf{grid-column:1/-1}.ad{height:auto}
+.site{grid-template-columns:1fr 1fr}.site .chip,.site .wide{grid-column:1/-1}.chip{justify-self:start}
+}
+@media(max-width:760px){
+.scene{--st:31svh}.title{top:16%}.scene{margin-left:calc(var(--w)*-.36)}
+.title{left:calc(36% - 50vw);right:auto;width:100vw}.title h1{font-size:23.5vw;white-space:normal;line-height:.8}.title .w3{display:inline-block}
+.birds{left:34%;width:12%}
+.story{grid-template-columns:1fr}
+.step{width:auto;right:74px;bottom:34px}.step p{margin-top:14px;font-size:17px}.step ul{margin-top:16px}
+.step h2,.step h3{font-size:16vw}
+.shot:after{background:linear-gradient(rgba(3,24,15,.15) 20%,rgba(3,24,15,.9) 72%)}
+.link{right:14px;height:62svh;top:46%;aspect-ratio:70/680}.link button span{text-shadow:0 1px 8px rgba(3,24,15,.9);display:none}
+.panels{flex-direction:column;height:auto;min-height:0}.panel{flex:none;height:96px;transition:height .8s var(--ease)}.panel.on{height:520px}
+.panel:not(.on):after{background:rgba(3,24,15,.62)}
+.trade{height:100svh}.trade>img{object-position:40% 50%}
+.quest{grid-template-columns:1fr}.quest .im{min-height:70vh}
+.csr .frame{clip-path:inset(18% 9% round 22px)}
+.offices{grid-template-columns:1fr;margin-top:-40px}.site .cols{columns:2}
+.shelf ul{grid-template-columns:1fr 1fr}
+.index .names{gap:4px .4em}
+}
+@media(max-height:620px) and (min-width:761px){.step p{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}.js .rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <a class="logo" href="#top" aria-label="Baramati Agro home"><img src="assets/logo.webp" alt="Baramati Agro, Linking the Basics"></a>
+ <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+ <nav aria-label="Main">
+  <a href="#about">About Us</a><a href="#businesses">Businesses</a><a href="#brands">Brands</a><a href="#csr">CSR</a><a href="https://www.baramatiagro.com/career">Careers</a><a href="https://vendors.baramatiagro.com/">Vendors</a><a href="#contact">Contact Us</a>
+ </nav><span class="bar"></span>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+ <div class="scene">
+  <div class="layer photo sky" data-d="6"></div>
+  <svg class="birds" viewBox="0 0 220 90" aria-hidden="true"><path d="M10 40q10-14 18 0q8-14 18 0"/><path d="M62 18q8-12 15 0q7-12 15 0"/><path d="M84 56q9-13 17 0q8-13 17 0"/><path d="M134 30q7-11 13 0q6-11 13 0"/><path d="M172 60q7-10 12 0q6-10 12 0"/></svg>
+  <div class="title layer" data-d="14"><h1 aria-label="Linking the Basics"><span aria-hidden="true">Linking the Basics</span></h1></div>
+  <div class="layer photo fore" data-d="26"></div>
+  <div class="mist"></div>
+ </div>
+ <div class="shade"></div>
+ <div class="low wrap"><p>Empowering the masses, and working with our stakeholders towards creating a better society.</p>
+ <div class="acts"><a class="btn" href="#businesses">See our businesses</a><a class="btn line" href="#contact">Contact us</a></div></div>
+</section>
+
+<section class="story wrap" id="about">
+ <p class="lit">The foundation of Baramati Agro was laid in the year 1988 by Padmashree late Dr. Appasaheb Pawar, a visionary who worked throughout his life to bring sustainable livelihood and prosperity to the rural masses.</p>
+ <dl><div class="rise"><dt>Vision</dt><dd>To be a value based company with a leadership role in domestic as well as international markets, and continuously strive to create value for its stakeholders.</dd></div>
+ <div class="rise"><dt>Mission</dt><dd>Scale up with speed to become India’s largest diversified agri business conglomerate.</dd></div>
+ <div class="rise"><a class="btn line" style="color:var(--green)" href="https://www.baramatiagro.com/history">Know our history</a></div></dl>
+</section>
+
+<section class="chain" id="businesses" aria-label="From cane to soil">
+ <div class="pin">
+  <div class="shot"><img data-hd="1790858984949-37809b332a9e" src="assets/cane.webp" alt="Freshly cut sugarcane stacked beside a standing crop"></div>
+  <div class="shot"><img data-hd="1613057217733-a5902c30dcea" src="assets/sugar.webp" alt="Sugar crystals in close-up"></div>
+  <div class="shot"><img data-hd="1513828646384-e4d8ec30d2bb" src="assets/still.webp" alt="Stainless steel process tanks and pipes"></div>
+  <div class="shot"><img data-hd="1563068261-13ebbdf16aa3" src="assets/power.webp" alt="Transmission tower against a green and gold sky"></div>
+  <div class="shot"><img data-hd="1642952273588-ed6fa28870ac" src="assets/soil.webp" style="filter:brightness(1.5)" alt="A hand holding dark, rich compost"></div>
+  <div class="step on"><h2>Cane</h2><p>Three sugar mills in the sugar rich state of Maharashtra, at Baramati, Kannad and Chopda. The first was fully functional in a span of just 6 months.</p><ul><li><b>20,000 MT</b>of cane crushed per day</li></ul></div>
+  <div class="step"><h3>Sugar</h3><p>We diversified into sugar in 2007 and have grown to become one of the fastest growing sugar producers. Our units are FSSC 22000, Halal and Kosher certified.</p><ul><li><b>300,000 MT</b>production capacity per annum</li></ul></div>
+  <div class="step"><h3>Alcohol</h3><p>Molasses from our own sugar factories feeds the distillery at Shetphalgadhe, making Rectified Spirit, Extra Neutral Alcohol and Anhydrous Alcohol.</p><ul><li><b>300 KLPD</b>molasses based distillery</li><li><b>99.9%</b>absolute alcohol</li></ul></div>
+  <div class="step"><h3>Power</h3><p>Bagasse from the mills fires our co-generation boilers. The steam drives turbines for our own use, and the rest is sold to the State grid in Maharashtra.</p><ul><li><b>2</b>co-generation units</li><li><b>120 TPH</b>boilers</li></ul></div>
+  <div class="step"><h3>Soil</h3><p>Our plants are zero effluent. By-products from the sugar units and distilleries become nutrient-rich manure, distributed back to farmers to enrich their land.</p><ul><li><b>Zero</b>effluent plants</li></ul></div>
+  <div class="link"><svg viewBox="0 0 120 680" preserveAspectRatio="none" aria-hidden="true"><path d="M60 0C110 20 110 85 100 85S20 130 20 212S100 260 100 340S20 390 20 468S100 520 100 595S70 660 60 680"/><path class="go" pathLength="1" d="M60 0C110 20 110 85 100 85S20 130 20 212S100 260 100 340S20 390 20 468S100 520 100 595S70 660 60 680"/></svg></div>
+ </div>
+</section>
+
+<section class="farm">
+ <div class="wrap"><h2 class="rise">It started<br>with poultry</h2><p class="rise">What was started as a poultry focused endeavour has today grown to become a prominent player in the agri-business sector. We work closely with farmers and provide technical guidance on profitable dairy and poultry farming.</p></div>
+ <div class="panels">
+  <article class="panel on"><img src="assets/poultry.webp" alt="Broiler chickens in a lit poultry house"><div class="t"><h3><button aria-expanded="true">Poultry</button></h3><div class="more"><div><p>Our pioneering endeavour for over 31 years, built with contract broiler farms and farmer members across the region.</p><ul><li><b data-n="32.4">32.4</b>million chicks placed per annum</li><li><b data-n="1500">1,500</b>plus farmer members</li><li><b data-n="3000">3,000</b>contract broiler farms</li></ul></div></div></div></article>
+  <article class="panel"><img data-hd="1664769907112-6c5bb28bc5aa" src="assets/cows.webp" alt="Indian cattle resting in a farmyard" style="object-position:22% 50%"><div class="t"><h3><button aria-expanded="false">Animal feed</button></h3><div class="more"><div><p>Cattle, poultry, aqua, horse and pig feed, formulated to increase the yield and quality of milk. Made at Baramati, Yeola and Kuppam.</p><ul><li><b data-n="36000">36,000</b>MT per month installed</li><li><b data-n="5">5</b>time National Productivity Award winner</li></ul></div></div></div></article>
+  <article class="panel"><img src="assets/silo.webp" alt="Baramati Agro feed plant with branded grain silo" style="object-position:54% 50%"><div class="t"><h3><button aria-expanded="false">In-house R&amp;D</button></h3><div class="more"><div><p>Feed is formulated by software professionals and tested in our own analytical and microbiology lab, with the full nutrient specification printed on every bag.</p></div></div></div></article>
+  <article class="panel"><img src="assets/rings.webp" alt=":Delicious chicken rings on a plate" style="object-position:50% 60%"><div class="t"><h3><button aria-expanded="false">Food processing</button></h3><div class="more"><div><p>An ISO 22000:2010 certified chicken processing plant, with food technologists, nutritionists and chefs in our product innovation centre.</p><ul><li><b data-n="6600">6,600</b>MT annual capacity</li></ul></div></div></div></article>
+ </div>
+</section>
+
+<section class="trade" id="trading"><img class="ship" data-hd="1585713181935-d5f622cc2415" src="assets/ship.webp" alt="Loaded container ship seen from directly above">
+ <div class="a"><h2 class="rise">Sugar, rice and ethanol, traded worldwide</h2></div>
+ <div class="b"><p class="rise">A growing exporter and domestic supplier with bases in India and Singapore, serving Asia, Africa and the Middle East. Recognised as a Star Export House by the Ministry of Commerce and Industry.</p><a class="btn rise" href="https://www.baramatiagro.com/trading">More on trading</a></div>
+</section>
+
+<section class="index wrap"><h2 class="rise">Fourteen businesses, one company</h2>
+ <div class="names" id="names"></div>
+ <div class="float" aria-hidden="true"></div>
+</section>
+
+<section class="brands" id="brands">
+ <a class="ad" href="https://www.baramatiagro.com/delicious"><img src="assets/delicious.webp" alt=":Delicious chicken rings, bring home the smile"></a>
+ <a class="ad" href="https://www.baramatiagro.com/freshious"><img src="assets/freshious_ad.webp" alt="Freshious veg fingers, making moments precious"></a>
+ <div class="shelf"><h2 class="rise">Our brands</h2><ul>
+ <li class="rise"><a href="https://www.baramatiagro.com/delicious"><img src="assets/b_elicious.webp" alt=":Delicious"></a></li>
+ <li class="rise"><a href="https://www.baramatiagro.com/freshious"><img src="assets/b_freshious.webp" alt="Freshious"></a></li>
+ <li class="rise"><a href="https://www.baramatiagro.com/chicken-vicken"><img src="assets/b_chicken.webp" alt="Chicken Vicken"></a></li>
+ <li class="rise"><a href="https://www.baramatiagro.com/food-365"><img src="assets/b_food365.webp" alt="Food 365"></a></li>
+ <li class="rise"><a href="https://www.baramatiagro.com/fresh-chicken"><img src="assets/b_fresh.webp" alt="Baramati Agro Fresh Chicken"></a></li>
+ <li class="rise"><a href="https://www.baramatiagro.com/baramati-agro-sugar"><img src="assets/b_divine.webp" alt="Divine Crystals"></a></li>
+ <li class="rise"><a href="https://www.baramatiagro.com/feed"><img src="assets/b_feed.webp" alt="Baramati Agro Feed"></a></li></ul></div>
+</section>
+
+<section class="journey" id="journey"><div class="wrap top"><h2 class="rise">Our journey so far</h2><div class="arrows"><button aria-label="Earlier years"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button aria-label="Later years"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div></div>
+ <div class="track" tabindex="0" aria-label="Company timeline, scroll sideways"><div class="road" id="road"></div></div></section>
+
+<section class="quest"><div class="im"><img class="par" data-hd="1650192388648-65800ec59fee" src="assets/green.webp" alt="Sugarcane growing in the field"></div>
+ <div class="tx"><h2 class="rise">On a constant quest for innovation</h2><p class="rise">Improving the economic standard of farmers, reducing the cost of feed, and upgrading the nutritive value of agro waste and other by-products, with rigorous research and development of new and improved products, is what we at Baramati Agro aim at.</p><a class="btn rise" href="https://www.baramatiagro.com/research">See our research</a></div></section>
+
+<section class="csr" id="csr"><div class="pin"><div class="frame"><img data-hd="1794391805265-6d2e7e7e4828" src="assets/harvest.webp" alt="A worker harvesting sugarcane by hand">
+ <div class="say" style="z-index:1"><h2>An important link between farmers and consumers</h2><p>CSR is fundamental to our business, so that our growth is inclusive and enables us to actively contribute to the betterment of the farming community.</p><a class="btn" href="https://www.baramatiagro.com/csr">Read our CSR policy</a></div></div></div></section>
+</main>
+
+<footer id="contact">
+ <div class="land"><img class="par" data-hd="1587535919292-301def3230a0" src="assets/deccan.webp" alt="Farmland and flat-topped hills at dusk"><h2 class="rise">Contact us</h2></div>
+ <div class="wrap offices">
+  <div class="rise"><h3>Corporate office</h3><address>4th Floor, Farena Corporate Park, Kharadi Bypass Rd., Hadapsar, Pune 411028, India</address><a href="tel:+912067482800">020 6748 2800</a><a href="tel:+912067482980">020 6748 2980</a></div>
+  <div class="rise"><h3>Registered office</h3><address>Pimpli, Baramati, Pune, Maharashtra 413102, India</address><a href="tel:+912112663100">02112 663100</a><a href="tel:+912112221004">02112 221004</a></div>
+  <div class="rise"><h3>International office</h3><address>Baramati Agro Singapore Pte Ltd, 64 Cecil Street, 10 B Building, Singapore 049711</address><a href="tel:+6564109360">+65 6410 9360</a><a href="tel:+6564109361">+65 6410 9361</a></div>
+ </div>
+ <div class="wrap"><div class="site"><a class="chip" href="#top"><img src="assets/logo.webp" alt="Baramati Agro"></a>
+  <div><h3>About us</h3><ul data-l="Overview:history,Leadership:leadership,Core Values:core-values,Research:research,Recognition:recognition,Testimonials:testimonials,Corporate Action:downloads"></ul></div>
+  <div class="wide"><h3>Businesses</h3><ul class="cols" id="biz"></ul></div>
+  <div><h3>Brands</h3><ul data-l=":Delicious|delicious,Freshious:freshious,Baramati Agro Sugar:baramati-agro-sugar,Fresh Chicken:fresh-chicken,Chicken Vicken:chicken-vicken,Food 365:food-365"></ul></div>
+  <div><h3>More</h3><ul data-l="CSR Policy:csr,Careers:career,News & Media:news-media,Own a Franchise:own_a_franchise"></ul></div></div>
+ <div class="fine"><p>Baramati Agro Limited (Aviation Division) is committed to transparency and integrity in Chardham Helicopter Services. Report any corruption, overcharging, or malpractice by calling the Government of India toll-free helpline: <a href="tel:1064">1064</a></p>
+ <p>Copyright 2026. Baramati Agro. All rights reserved.</p>
+ <details><summary>Photo credits</summary>Unsplash: Remi Clinton, proudlyswazi, Олег Мороз, Crystal Kwok, Ernest Brillo, Alicia Christin Gerald, Gautam N, Venti Views, SHUXIN WU, Abhijeet Gaikwad.</details></div></div>
+</footer>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],R=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,B='https://www.baramatiagro.com/',clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+
+/* swap the embedded photo for the full-width Unsplash original when online */
+const HD=id=>`https://images.unsplash.com/photo-${id}?w=${Math.min(3200,Math.round(Math.max(innerWidth,1200)*Math.min(devicePixelRatio||1,2)/200)*200)}&h=${'{h}'}&fit=crop&q=82&fm=jpg`;
+const hd=(id,cb)=>{let u=HD(id);const w=+u.match(/w=(\d+)/)[1];u=u.replace('{h}',Math.round(w*878/1560));const i=new Image();i.onload=()=>cb(u);i.src=u};
+hd('1595433306946-233f47e4af3a',u=>R.style.setProperty('--hero',`url("${u}")`));
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hio.unobserve(e.target);hd(e.target.dataset.hd,u=>e.target.src=u)}}),{rootMargin:'120% 0px'});
+$$('[data-hd]').forEach(i=>hio.observe(i));
+
+/* links */
+const biz=[['Sugar','sugar',1],['Animal Feed','feed',6],['Poultry','poultry',5],['Trading','trading',9],['Distillery','distillery',2],['Bio Compost','bio-compost',4],['Power','power',3],['Food Processing','food-processing',8],['Dairy','dairy',6],['Fruits & Vegetables','fruits-vegitables',10],['Retail','retail',11],['QSR','qsr',11],['Chemicals','chemicals',2],['Fertilizer','fertilizer',4]];
+const a=(t,u)=>`<a href="${B+u}">${t}</a>`;
+$('#biz').innerHTML=biz.map(b=>`<li>${a(b[0],b[1])}</li>`).join('');
+$$('[data-l]').forEach(u=>u.innerHTML=u.dataset.l.split(',').map(x=>{const s=x.includes('|')?x.split('|'):x.split(':');return`<li>${a(s[0],s[1])}</li>`}).join(''));
+
+/* nav */
+const hdr=$('header'),bg=$('.burger');bg.onclick=()=>bg.setAttribute('aria-expanded',R.classList.toggle('open'));
+$$('header nav a').forEach(x=>x.addEventListener('click',()=>{R.classList.remove('open');bg.setAttribute('aria-expanded',false)}));
+addEventListener('keydown',e=>{if(e.key=='Escape'){R.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+/* hero title: letters rise from behind the ridge and settle in width */
+const h1=$('h1 span');h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="w3">${[...w].map(c=>`<span class="c">${c}</span>`).join('')}</span>`).join(' ');
+if(!calm)$$('.c').forEach((c,i)=>c.animate([{transform:'translateY(115%)',fontStretch:'75%'},{transform:'translateY(-7%)',fontStretch:'92%',offset:.7},{transform:'none',fontStretch:'80%'}],{duration:1500,delay:150+i*55,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'}));
+
+/* word lighting */
+const lit=$('.lit');lit.innerHTML=lit.textContent.split(' ').map(w=>`<span${w=='1988'?' class="y"':''}>${w}</span>`).join(' ');const words=$$('span',lit);
+
+/* chain nav */
+const names=['Cane','Sugar','Alcohol','Power','Soil'],pos=[[83,12.5],[17,31.2],[83,50],[17,68.8],[83,87.5]],link=$('.link'),chain=$('.chain'),shots=$$('.shot'),steps=$$('.step');
+const nodes=names.map((n,i)=>{const b=el('button','',`<i></i><span>${n}</span>`);b.setAttribute('aria-label','Show '+n);b.style.cssText=`left:${pos[i][0]}%;top:${pos[i][1]}%`;b.onclick=()=>scrollTo({top:chain.offsetTop+(chain.offsetHeight-innerHeight)*i/4});link.append(b);return b});
+const go=$('.link .go');go.style.strokeDasharray=1;
+
+/* panels */
+const count=e=>{const n=+e.dataset.n,d=n%1?1:0,f=v=>v.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});if(calm)return;const t0=performance.now();(function k(t){const p=clamp((t-t0)/1300);e.textContent=f(n*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(k);else e.textContent=f(n)})(t0)};
+const panels=$$('.panel'),pick=p=>{if(p.classList.contains('on'))return;panels.forEach(q=>{const o=q==p;q.classList.toggle('on',o);$('button',q).setAttribute('aria-expanded',o)});$$('[data-n]',p).forEach(count)};
+panels.forEach(p=>{p.addEventListener('click',()=>pick(p));p.addEventListener('focusin',()=>pick(p));if(matchMedia('(hover:hover) and (min-width:761px)').matches)p.addEventListener('mouseenter',()=>pick(p))});
+
+/* index with cursor photo */
+const nm=$('#names'),fl=$('.float');document.body.append(fl);const src=[...shots.map(s=>$('img',s)),...panels.map(p=>$(':scope>img',p)),$('.ship'),$('.quest img'),$$('.ad img')[0]];
+src.forEach(s=>{const i=new Image();i.src=s.src;i.alt='';fl.append(i)});
+let mx=0,my=0,fx=0,fy=0;
+biz.forEach(b=>{const x=el('a','',b[0]);x.href=B+b[1];nm.append(x);if(matchMedia('(hover:hover)').matches){x.onmouseenter=()=>{fl.classList.add('on');[...fl.children].forEach((c,i)=>c.classList.toggle('on',i==b[2]))};x.onmouseleave=()=>fl.classList.remove('on')}});
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+
+/* journey */
+const J=[[1988,'Establishment on 14th January. Installation of layer farm.'],[1989,'Parent farm, hatchery and first poultry mash feed plant.'],[2005,'Commencement of cattle feed plant.'],[2006,'Semi automatic poultry processing plant.'],[2007,'First sugar unit of 1,500 TCD at Baramati.'],[2008,'Commencement of distillery unit.'],[2010,'Cogeneration plant. Sugar Unit 1 increased to 3,000 TCD.'],[2011,'Feed production begins at Kuppam and Yeola.'],[2012,'Branded chicken products launched. Second sugar unit acquired in Aurangabad.'],[2014,'Sugar Unit 1 increased to 5,000 TCD.'],[2015,'Ethanol capacity up to 160 KLPD. Breeder farm at 250,000 birds per year.'],[2016,'Milk in poly pouch launched. Feed mill at 25,000 MT per month.'],[2017,'Chicken Vicken retail chain and Food 365 launched. Fruits and vegetables begin.']];
+const road=$('#road'),gap=265,x0=60;let d='M0 280';J.forEach((j,i)=>{const x=x0+i*gap,y=i%2?325:235,px=i?x0+(i-1)*gap:0,py=i?(i%2?235:325):280,c=(x-px)/2;d+=`C${px+c} ${py} ${x-c} ${y} ${x} ${y}`});d+='L3460 235';
+road.innerHTML=J.map((j,i)=>{const x=x0+i*gap;return`<div class="yr" style="left:${x-22}px;${i%2?'top:372px':'bottom:372px'}"><b>${j[0]}</b>${j[1]}</div>`}).join('')+`<svg viewBox="0 0 3460 560" aria-hidden="true"><path d="${d}"/><path class="go" pathLength="1" stroke-dasharray="1" d="${d}"/></svg>`+J.map((j,i)=>`<i class="dot${i%2?'':' o'}" style="left:${x0+i*gap}px;top:${i%2?325:235}px"></i>`).join('');
+const tr=$('.track'),rg=$('.go',road);let dn=null;
+$$('.arrows button').forEach((b,i)=>b.onclick=()=>tr.scrollBy({left:(i?1:-1)*gap*2,behavior:'smooth'}));
+tr.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'){dn=[e.clientX,tr.scrollLeft];tr.classList.add('drag')}});
+addEventListener('pointermove',e=>{if(dn)tr.scrollLeft=dn[1]-(e.clientX-dn[0])});addEventListener('pointerup',()=>{dn=null;tr.classList.remove('drag')});
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('in');$$('[data-n]',e.target).forEach(count)}}),{threshold:.15});
+$$('.rise').forEach(r=>{const s=[...r.parentElement.children].filter(c=>c.matches('.rise')).indexOf(r);r.style.transitionDelay=Math.max(0,s)*80+'ms';io.observe(r)});$$('.shelf li').forEach((l,i)=>l.style.transitionDelay=i*60+'ms');
+
+/* frame loop */
+const layers=$$('.scene .layer'),pars=$$('.par'),ship=$('.ship'),csr=$('.csr'),frame=$('.frame'),say=$('.say'),trade=$('.trade'),jr=$('.journey'),bar=$('.bar');
+let last=scrollY,cur=-1,jp=0,px=0,py=0;
+const prog=e=>{const r=e.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))},thru=e=>{const r=e.getBoundingClientRect();return(innerHeight-r.top)/(innerHeight+r.height)};
+function tick(){
+ const y=scrollY,H=innerHeight,W=innerWidth;
+ if(Math.abs(y-last)>6){hdr.classList.toggle('up',y>last&&y>H*.6&&!R.classList.contains('open'));last=y}
+ bar.style.transform=`scaleX(${y/(R.scrollHeight-H)})`;
+ if(y<H&&!calm){px+=((mx/W-.5||0)-px)*.06;py+=((my/H-.5||0)-py)*.06;const m=mx?1:0;
+  layers.forEach(l=>{const k=+l.dataset.d,t=l.classList.contains('title');l.style.transform=`translate3d(${-px*k*m}px,${-py*k*.35*m+y*(t?.42:k<10?.3:.06)}px,0)`})}
+ const lr=lit.getBoundingClientRect(),lp=clamp((H*.86-lr.top)/(lr.height+H*.28)),n=calm?words.length:Math.round(lp*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));
+ const p=prog(chain)*4,k=Math.round(p);
+ shots.forEach((s,i)=>{const t=clamp((p-(i-1)-.22)/.56);s.style.clipPath=i?`inset(${(1-t)*100}% 0 0 0)`:'none';if(!calm)s.firstChild.style.transform=`scale(${1+.14*(1-clamp((p-i+1)/2))})`});
+ go.style.strokeDashoffset=1-(.085+.83*p/4);
+ if(k!=cur){cur=k;steps.forEach((s,i)=>s.classList.toggle('on',i==k));nodes.forEach((b,i)=>{b.classList.toggle('on',i==k);b.classList.toggle('done',i<k)})}
+ if(!calm){const t=clamp(thru(trade));ship.style.transform=`translate3d(${(.5-t)*11}%,${(t-.5)*9}%,0) scale(1.03)`;
+  pars.forEach(i=>{const t=clamp(thru(i.parentElement));i.style.transform=`translate3d(0,${(t-.5)*14}%,0)`})}
+ const c=clamp(prog(csr)/.55),e=1-Math.pow(1-c,2),sx=W<761?9:26;frame.style.clipPath=`inset(${18*(1-e)}% ${sx*(1-e)}% round ${28*(1-e)}px)`;say.style.opacity=clamp((c-.55)/.4);say.style.transform=`translateY(${(1-clamp((c-.5)/.5))*50}px)`;say.style.visibility=c>.55?'visible':'hidden';
+ const jt=thru(jr)>.35?clamp((tr.scrollLeft+W*.62)/3460+(tr.scrollLeft+tr.clientWidth>tr.scrollWidth-20?1:0)):0;jp+=(jt-jp)*(calm?1:.05);rg.style.strokeDashoffset=1-jp;
+ fx+=(mx-fx)*.14;fy+=(my-fy)*.14;fl.style.transform=`translate(${Math.min(fx+26,W-320)}px,${clamp(fy-230,10,H-220)}px) rotate(${clamp((mx-fx)*.03,-7,7)}deg)`;
+ requestAnimationFrame(tick)}
+tick();
+</script>
+</body></html>
